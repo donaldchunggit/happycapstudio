@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photobooth Studio | Happy Cap Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #E8B4C8;
+      --pink-dark: #D499B0;
+      --pink-light: #F5D6E3;
+      --lavender: #D4C4E0;
+      --peach: #F5D5C0;
+      --cream: #FDF8F5;
+      --nav-bg: #F5F3F7;
+      --warm-white: #FFFCF9;
+      --text: #2D2A26;
+      --text-secondary: #6B6560;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      background: var(--nav-bg);
+      transition: box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 2px 20px rgba(45, 42, 38, 0.06);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--pink-dark);
+    }
+
+    .nav-cta {
+      background: var(--pink);
+      color: var(--warm-white) !important;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--pink-dark);
+    }
+
+    /* Page Header */
+    .page-header {
+      padding: 10rem 3rem 4rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--pink-light) 0%, var(--cream) 100%);
+    }
+
+    .page-header h1 {
+      font-family: 'Gaegu', cursive;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Studio Info */
+    .studio-info {
+      padding: 5rem 3rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .studio-details {
+      background: var(--warm-white);
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(45, 42, 38, 0.08);
+    }
+
+    .studio-details h2 {
+      font-family: 'Gaegu', cursive;
+      font-size: 2rem;
+      color: var(--pink-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .studio-details .location {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .studio-details .location strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .studio-details .hours {
+      padding: 1.5rem;
+      background: var(--pink-light);
+      border-radius: 12px;
+      margin-top: 1.5rem;
+    }
+
+    .studio-details .hours h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pink-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .studio-map {
+      border-radius: 24px;
+      overflow: hidden;
+      height: 400px;
+      background: var(--lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .studio-map-placeholder {
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .studio-map-placeholder svg {
+      width: 64px;
+      height: 64px;
+      stroke: var(--pink-dark);
+      margin-bottom: 1rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      padding: 5rem 3rem;
+      background: var(--warm-white);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .gallery-header h2 {
+      font-family: 'Gaegu', cursive;
+      font-size: 2.5rem;
+      color: var(--pink-dark);
+    }
+
+    .gallery-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1;
+      background: var(--lavender);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--pink-dark);
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--pink);
+      text-align: center;
+      padding: 5rem 3rem;
+    }
+
+    .cta h2 {
+      font-family: 'Gaegu', cursive;
+      font-size: 2.5rem;
+      color: var(--warm-white);
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-white {
+      background: var(--warm-white);
+      color: var(--pink-dark);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: var(--cream);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(250, 248, 245, 0.6);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 1024px) {
+      .studio-info {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .page-header {
+        padding: 8rem 1.5rem 3rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .studio-info {
+        padding: 3rem 1.5rem;
+      }
+
+      .gallery {
+        padding: 3rem 1.5rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="photo/happycap-logo.png" alt="Happy Cap Studio" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="photoboothstudio.html" class="active">Studio</a></li>
+        <li><a href="convention-hire.html">Convention Hire</a></li>
+        <li><a href="private-event-hire.html">Private Events</a></li>
+        <li><a href="hire.html">Equipment</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>[photobooth studio]</h1>
+    <p>Experience Happy Cap Studio, a premium self-service Photo Booth Studio in Burwood Chinatown!</p>
+  </section>
+
+  <!-- Studio Info -->
+  <section class="studio-info">
+    <div class="studio-details">
+      <h2>[visit us]</h2>
+      <div class="location">
+        <strong>Burwood Chinatown</strong>
+        Shop 1, 127-133 Burwood Road<br>
+        Burwood, Sydney NSW 2134
+      </div>
+      <div class="hours">
+        <h3>Opening Hours</h3>
+        <p>Mon – Sun: 11AM – 11PM<br>
+        <em>Staffed hours vary</em></p>
+      </div>
+    </div>
+    <div class="studio-map">
+      <div class="studio-map-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <p>Map placeholder</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <div class="gallery-header">
+      <h2>[gallery]</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">📸</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🎀</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">✨</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">💖</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🦫</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🌸</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>[ready to visit?]</h2>
+    <p>Walk-ins welcome! Find us in Burwood Chinatown.</p>
+    <a href="#" class="btn btn-white">Get Directions</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Happy Cap Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
